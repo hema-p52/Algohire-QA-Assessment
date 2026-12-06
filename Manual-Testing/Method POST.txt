@@ -1,0 +1,21 @@
+Method: POST
+
+URL: {{baseUrl}}/booking
+
+Body → raw → JSON
+{
+  "firstname": "QA",
+  "lastname": "InvalidDateTest",
+  "totalprice": 100,
+  "depositpaid": false,
+  "bookingdates": {
+    "checkin": "2026-03-26",
+    "checkout": "2026-02-18"
+  },
+  "additionalneeds": "None"
+}
+
+
+Expected result: API should reject the request because checkout is earlier than check-in.
+
+Previously observed result: 200 OK with a booking ID, meaning the invalid date range was accepted.
